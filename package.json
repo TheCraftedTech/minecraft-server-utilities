@@ -1,5 +1,5 @@
 {
-  "name": "mc-server-editor",
+  "name": "minecraft-server-utilities",
   "private": true,
   "type": "module",
   "scripts": {

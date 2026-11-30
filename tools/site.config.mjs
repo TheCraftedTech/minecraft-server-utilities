@@ -2,7 +2,7 @@
  * Where the site is published. After renaming the GitHub repository, change
  * REPOSITORY_NAME here and run `npm run build`; nothing else depends on it.
  */
-export const REPOSITORY_NAME = 'mc-server-editor';
+export const REPOSITORY_NAME = 'minecraft-server-utilities';
 
 export const OWNER = { name: 'TheCraftedTech', url: 'https://thecraftedtech.github.io/' };
 export const REPOSITORY_URL = `https://github.com/${OWNER.name}/${REPOSITORY_NAME}`;

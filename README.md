@@ -2,7 +2,7 @@
 
 Kleine Werkzeuge für Betreiber von Minecraft-Servern (Java Edition), direkt im Browser.
 
-**Online:** <https://thecraftedtech.github.io/mc-server-editor/> · [Deutsch](https://thecraftedtech.github.io/mc-server-editor/de/) · [English](https://thecraftedtech.github.io/mc-server-editor/en/)
+**Online:** <https://thecraftedtech.github.io/minecraft-server-utilities/> · [Deutsch](https://thecraftedtech.github.io/minecraft-server-utilities/de/) · [English](https://thecraftedtech.github.io/minecraft-server-utilities/en/)
 
 ![Minecraft Server Utilities](assets/social/home-de.png)
 
@@ -111,9 +111,9 @@ Vorhanden: eigene Seite je Werkzeug und Sprache mit eigenem Titel, Beschreibung,
 
 Einmalig von Hand zu erledigen:
 
-1. In der [Google Search Console](https://search.google.com/search-console) die Seite bestätigen und unter **Sitemaps** `mc-server-editor/sitemap.xml` einreichen.
+1. In der [Google Search Console](https://search.google.com/search-console) die Seite bestätigen und unter **Sitemaps** `minecraft-server-utilities/sitemap.xml` einreichen.
 2. `robots.txt` gilt nur im Stammverzeichnis einer Domain. Deshalb liegt hier keine. Im Repository der Hauptseite diese Zeile ergänzen:
-   `Sitemap: https://thecraftedtech.github.io/mc-server-editor/sitemap.xml`
+   `Sitemap: https://thecraftedtech.github.io/minecraft-server-utilities/sitemap.xml`
 3. Von der Hauptseite (z. B. der Projektübersicht) auf die Werkzeuge verlinken.
 
 ## Datengrundlage und Grenzen
