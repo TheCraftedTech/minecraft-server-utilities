@@ -1,6 +1,6 @@
 /** Builds the form row for one property definition. */
 import { el } from '../../../core/dom.js';
-import { motdField } from './motdField.js';
+import { motdField } from '../../motd/editor.js';
 
 const CUSTOM = '\u0000custom';
 const MULTILINE = new Set(['generator-settings']);

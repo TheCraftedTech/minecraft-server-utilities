@@ -14,8 +14,10 @@ const DEFAULT_SIMULATION = { name: 'Minecraft Server', online: 0, bars: 5 };
 
 /**
  * @param {{ t: (key: string) => string }} i18n
+ * @param {{ settingsOpen?: boolean, withMax?: boolean }} [options] `withMax` adds a
+ *        player limit control for pages that have no max-players field
  */
-export function createMotdPreview(i18n) {
+export function createMotdPreview(i18n, { settingsOpen = false, withMax = false } = {}) {
   const simulation = { ...DEFAULT_SIMULATION };
   let data = { motd: '', max: '20', reachable: true };
   let icon = null;
@@ -25,9 +27,8 @@ export function createMotdPreview(i18n) {
   const note = el('p', { class: 'preview-note', role: 'status' });
   const stage = el('div', { class: 'preview-stage' }, canvas);
   let controls = el('div', { class: 'preview-controls' });
-  // collapsed by default so that the pinned preview stays small
   const summary = el('summary');
-  const settings = el('details', { class: 'preview-settings' }, summary, controls);
+  const settings = el('details', { class: 'preview-settings', open: settingsOpen }, summary, controls);
   const element = el('section', { class: 'preview' }, stage, note, settings);
 
   let frame = null;
@@ -85,10 +86,6 @@ export function createMotdPreview(i18n) {
   }
 
   new ResizeObserver(resize).observe(stage);
-  // jump targets need to know how much of the window the pinned preview covers
-  new ResizeObserver(() => {
-    if (element.offsetHeight) document.documentElement.style.setProperty('--preview-height', `${element.offsetHeight}px`);
-  }).observe(element);
 
   function field(labelKey, control) {
     return el('label', { class: 'preview-control' }, el('span', {}, i18n.t(labelKey)), control);
@@ -113,8 +110,12 @@ export function createMotdPreview(i18n) {
       'div', { class: 'preview-controls' },
       field('preview.serverName', name),
       field('preview.online', online),
+      withMax && field('preview.max', el('input', {
+        type: 'number', min: '0', step: '1', value: data.max,
+        onInput: (event) => { data = { ...data, max: String(Math.max(0, Math.trunc(Number(event.target.value) || 0))) }; paint(); },
+      })),
       field('preview.pingLabel', ping),
-      el('p', { class: 'preview-hint' }, i18n.t('preview.onlyPreview')),
+      el('p', { class: 'preview-hint' }, i18n.t(withMax ? 'preview.onlyPreviewMotd' : 'preview.onlyPreview')),
     );
     controls.replaceWith(next);
     controls = next;
@@ -135,7 +136,9 @@ export function createMotdPreview(i18n) {
       buildControls();
       paint();
     },
-    /** Hook for the planned server icon module. */
+    /** The player limit shown, as set by `update` or its control. */
+    get max() { return data.max; },
+    /** Shows a custom server icon, or the placeholder for `null`. */
     setIcon(image) {
       icon = image;
       paint();

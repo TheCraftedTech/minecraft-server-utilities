@@ -1,7 +1,8 @@
 /** server.properties editor module: wires state, views, import and export. */
 import { el } from '../../core/dom.js';
 import { downloadTextFile } from '../../core/download.js';
-import { createMotdPreview } from '../motd-preview/index.js';
+import { takeMotdForEditor } from '../../core/handoff.js';
+import { createMotdPreview } from '../motd/preview.js';
 import { createServerIcon } from '../server-icon/index.js';
 import { detectVersion } from './detect.js';
 import { decodeBytes, parseProperties, serializeProperties } from './format.js';
@@ -13,7 +14,7 @@ import { startView } from './ui/startView.js';
 
 const MAX_FILE_BYTES = 1024 * 1024;
 
-export function mountServerProperties(root, { i18n }) {
+export function mount(root, { i18n }) {
   const state = createState();
   const preview = createMotdPreview(i18n);
   let editor = null;
@@ -148,4 +149,11 @@ export function mountServerProperties(root, { i18n }) {
     render();
   });
   render();
+
+  const motd = takeMotdForEditor();
+  if (motd !== null) {
+    createNew();
+    state.set('motd', motd);
+    render();
+  }
 }

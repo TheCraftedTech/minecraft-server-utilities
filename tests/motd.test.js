@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { GLYPHS } from '../js/modules/motd-preview/font.js';
-import { parseFormatted, stripFormatting, wrapLines } from '../js/modules/motd-preview/motd.js';
+import { GLYPHS } from '../js/modules/motd/font.js';
+import { parseFormatted, stripFormatting, wrapLines } from '../js/modules/motd/motd.js';
 
 const textOf = (line) => line.map((cell) => cell.char).join('');
 const parse = (text) => parseFormatted(text, '#808080');

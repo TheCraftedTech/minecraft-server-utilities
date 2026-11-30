@@ -5,6 +5,7 @@
  */
 import { el } from '../../core/dom.js';
 import { downloadBlob } from '../../core/download.js';
+import { loadIcon, saveIcon } from '../../core/handoff.js';
 import { icon } from '../../core/pixelArt.js';
 import { clampPlacement, destinationRect, fitZoom, ICON_SIZE, sliderFromZoom, zoomFromSlider, zoomTo } from './geometry.js';
 
@@ -72,9 +73,31 @@ export function createServerIcon(i18n, { onChange }) {
     onChange(source ? output : null);
   }
 
+  /** Remembers the result for the other tool pages. */
+  function remember() {
+    saveIcon(source ? output.toDataURL('image/png') : null);
+  }
+
+  /** Continues with the icon made on another page, if there is one. */
+  async function restore() {
+    const dataUrl = loadIcon();
+    if (!dataUrl?.startsWith('data:image/png;base64,')) return;
+    const bytes = Uint8Array.from(atob(dataUrl.slice(dataUrl.indexOf(',') + 1)), (char) => char.charCodeAt(0));
+    try {
+      const bitmap = await createImageBitmap(new Blob([bytes], { type: 'image/png' }));
+      if (source) return; // the user was faster
+      source = bitmap;
+      smooth = false; // already icon sized: keep every pixel
+      render();
+    } catch {
+      saveIcon(null);
+    }
+  }
+
   function place(next) {
     placement = clampPlacement(source, next);
     paint();
+    remember();
   }
 
   async function load(file) {
@@ -97,6 +120,7 @@ export function createServerIcon(i18n, { onChange }) {
     smooth = Math.max(bitmap.width, bitmap.height) > ICON_SIZE;
     placement = { zoom: 1, x: 0, y: 0 };
     render();
+    remember();
   }
 
   function remove() {
@@ -105,6 +129,7 @@ export function createServerIcon(i18n, { onChange }) {
     reductions.length = 0;
     errorKey = null;
     render();
+    remember();
   }
 
   function download() {
@@ -173,6 +198,7 @@ export function createServerIcon(i18n, { onChange }) {
         onInput: () => {
           placement = zoomTo(source, placement, zoomFromSlider(source, slider.value / 1000));
           paint();
+          remember();
         },
       });
       const scaling = el('select', {
@@ -181,6 +207,7 @@ export function createServerIcon(i18n, { onChange }) {
         onChange: () => {
           smooth = scaling.value === 'smooth';
           paint();
+          remember();
         },
       }, el('option', { value: 'smooth' }, t('smooth')), el('option', { value: 'pixel' }, t('pixel')));
 
@@ -229,6 +256,8 @@ export function createServerIcon(i18n, { onChange }) {
     );
     paint();
   }
+
+  restore();
 
   return {
     element,

@@ -1,6 +1,6 @@
 /** MOTD editor: two line text area with buttons that insert formatting codes. */
-import { el } from '../../../core/dom.js';
-import { COLORS, FORMAT_PREFIX, STYLES } from '../../motd-preview/motd.js';
+import { el } from '../../core/dom.js';
+import { COLORS, FORMAT_PREFIX, STYLES } from './motd.js';
 
 const MAX_LINES = 2;
 

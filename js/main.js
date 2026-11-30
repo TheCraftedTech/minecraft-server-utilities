@@ -1,21 +1,26 @@
 /**
- * Application shell: language handling and mounting of feature modules.
- * A new module exports `mount(container, { i18n })` and is added to MODULES.
+ * Shell of every page: language handling, links between pages and loading of the
+ * page's tool. A tool module exports `mount(container, { i18n, siteRoot })`.
  *
- * The pages are pre-rendered per language (tools/build-pages.mjs). Switching the
- * language swaps the texts in place, so nothing the user entered gets lost.
+ * Pages are pre-rendered per language (tools/pages.mjs). Switching the language
+ * swaps the texts in place, so nothing the user entered gets lost.
  */
-import { el } from './core/dom.js';
 import { createI18n } from './core/i18n.js';
+import { pagePath } from './core/site.js';
 import de from './i18n/de.js';
 import en from './i18n/en.js';
-import { mountServerProperties } from './modules/server-properties/index.js';
 import { LATEST_VERSION, VERSIONS } from './modules/server-properties/versions.js';
 
-const MODULES = [mountServerProperties];
+/** Loaded on demand, so that each page only fetches what it needs. */
+const TOOLS = {
+  editor: () => import('./modules/server-properties/index.js'),
+  motd: () => import('./modules/motd-generator/index.js'),
+  icon: () => import('./modules/server-icon/page.js'),
+  colors: () => import('./modules/color-codes/index.js'),
+};
 
-const SITE_ROOT = new URL('../', import.meta.url);
-const PAGE_PATHS = { en: '', de: 'de/' };
+const siteRoot = new URL('../', import.meta.url);
+const { page } = document.body.dataset;
 const PARAMS = { first: VERSIONS[0], latest: LATEST_VERSION };
 
 // The address changes with the language, so relative references must not stay relative.
@@ -23,32 +28,35 @@ for (const node of document.querySelectorAll('link[href], img[src]')) {
   const attribute = node.hasAttribute('href') ? 'href' : 'src';
   node.setAttribute(attribute, node[attribute]);
 }
-const toggle = document.getElementById('language-toggle');
-for (const link of toggle.querySelectorAll('a')) link.href = new URL(PAGE_PATHS[link.lang], SITE_ROOT);
 
-// A language specific URL such as /de/ wins; the root page follows the visitor.
-const pageLanguage = document.documentElement.lang;
-const i18n = createI18n({ de, en }, { initial: pageLanguage === 'en' ? undefined : pageLanguage });
+// The language in the address wins; every page is available in each language.
+const i18n = createI18n({ de, en }, { initial: document.documentElement.lang });
+const toggle = document.getElementById('language-toggle');
 
 function translateShell() {
   const t = (key) => i18n.t(key, PARAMS);
-  document.documentElement.lang = i18n.language;
-  document.title = t('app.documentTitle');
-  document.querySelector('meta[name="description"]').content = t('app.metaDescription');
+  const { language } = i18n;
+  document.documentElement.lang = language;
+  document.title = t(`pages.${page}.title`);
+  document.querySelector('meta[name="description"]').content = t(`pages.${page}.description`);
   for (const node of document.querySelectorAll('[data-i18n]')) node.textContent = t(node.dataset.i18n);
   for (const node of document.querySelectorAll('[data-i18n-alt]')) node.alt = t(node.dataset.i18nAlt);
   for (const node of document.querySelectorAll('[data-i18n-title]')) node.title = t(node.dataset.i18nTitle);
+  for (const node of document.querySelectorAll('[data-i18n-label]')) node.setAttribute('aria-label', t(node.dataset.i18nLabel));
   for (const node of document.querySelectorAll('[data-i18n-src]')) {
-    const src = new URL(t(node.dataset.i18nSrc), SITE_ROOT).href;
+    const src = new URL(t(node.dataset.i18nSrc), siteRoot).href;
     if (node.src !== src) node.src = src;
   }
-  toggle.setAttribute('aria-label', t('app.language'));
+  for (const link of document.querySelectorAll('a[data-page]')) link.href = new URL(pagePath(language, link.dataset.page), siteRoot);
   for (const link of toggle.querySelectorAll('a')) {
-    if (link.lang === i18n.language) link.setAttribute('aria-current', 'true');
+    link.href = new URL(pagePath(link.lang, page), siteRoot);
+    if (link.lang === language) link.setAttribute('aria-current', 'true');
     else link.removeAttribute('aria-current');
   }
-  const address = new URL(PAGE_PATHS[i18n.language], SITE_ROOT);
-  if (address.pathname !== location.pathname) history.replaceState(null, '', address + location.hash);
+  const address = new URL(pagePath(language, page), siteRoot);
+  if (address.pathname !== location.pathname.replace(/index\.html$/, '')) {
+    history.replaceState(null, '', address + location.hash);
+  }
 }
 
 toggle.addEventListener('click', (event) => {
@@ -60,11 +68,12 @@ toggle.addEventListener('click', (event) => {
 
 i18n.subscribe(translateShell);
 translateShell();
+i18n.remember();
 
 const app = document.getElementById('app');
-app.replaceChildren();
-for (const mount of MODULES) {
-  const container = el('div', { class: 'module' });
-  app.append(container);
-  mount(container, { i18n });
+if (app && TOOLS[page]) {
+  TOOLS[page]().then(({ mount }) => {
+    app.replaceChildren();
+    mount(app, { i18n, siteRoot });
+  });
 }

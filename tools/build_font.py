@@ -16,7 +16,7 @@ BASELINE_ROW = 7     # rows 0..6 sit above the baseline, row 7 below it
 OVERLAP = 2          # hides hairline seams between neighbouring pixels
 
 SCRIPT = (
-    "import { GLYPHS, SPACE_ADVANCE } from './js/modules/motd-preview/font.js';"
+    "import { GLYPHS, SPACE_ADVANCE } from './js/modules/motd/font.js';"
     "process.stdout.write(JSON.stringify({ space: SPACE_ADVANCE, glyphs: [...GLYPHS] }));"
 )
 source = json.loads(subprocess.run(

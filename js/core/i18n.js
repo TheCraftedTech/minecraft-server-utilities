@@ -1,5 +1,5 @@
 /** Tiny translation service. Dictionaries are nested objects, one per language. */
-const STORAGE_KEY = 'mc-server-editor.language';
+const STORAGE_KEY = 'mc-server-utilities.language';
 
 function readStored() {
   try {
@@ -19,7 +19,17 @@ export function createI18n(dictionaries, { initial, fallback = 'en' } = {}) {
   let language = Object.hasOwn(dictionaries, preferred) ? preferred : fallback;
   const listeners = new Set();
 
+  function remember() {
+    try {
+      localStorage.setItem(STORAGE_KEY, language);
+    } catch {
+      // not persisted, still applies to this page
+    }
+  }
+
   return {
+    /** Stores the active language as the visitor's choice. */
+    remember,
     get language() { return language; },
     languages: Object.keys(dictionaries),
     /** The active dictionary, for lookups with keys that contain dots. */
@@ -33,11 +43,7 @@ export function createI18n(dictionaries, { initial, fallback = 'en' } = {}) {
     setLanguage(next) {
       if (next === language || !Object.hasOwn(dictionaries, next)) return;
       language = next;
-      try {
-        localStorage.setItem(STORAGE_KEY, next);
-      } catch {
-        // not persisted, still switches for this visit
-      }
+      remember();
       listeners.forEach((listener) => listener(next));
     },
     subscribe(listener) {

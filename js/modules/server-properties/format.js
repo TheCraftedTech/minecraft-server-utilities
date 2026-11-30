@@ -74,6 +74,9 @@ function escape(source, isKey) {
   return out;
 }
 
+/** One `key=value` line, escaped for the file. */
+export const propertyLine = (key, value) => `${escape(key, true)}=${escape(value, false)}`;
+
 /**
  * @param {Iterable<[string, string]>} entries
  * @param {{ date?: Date }} [options]
@@ -81,6 +84,6 @@ function escape(source, isKey) {
  */
 export function serializeProperties(entries, { date = new Date() } = {}) {
   const lines = ['#Minecraft server properties', `#${date.toUTCString()}`];
-  for (const [key, value] of entries) lines.push(`${escape(key, true)}=${escape(value, false)}`);
+  for (const [key, value] of entries) lines.push(propertyLine(key, value));
   return `${lines.join('\n')}\n`;
 }

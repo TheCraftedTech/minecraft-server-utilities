@@ -1,7 +1,7 @@
-import landing from './landing.en.js';
+import site from './site.en.js';
 
 export default {
-  ...landing,
+  ...site,
   version: {
     label: 'Minecraft version',
     latest: 'latest',
@@ -42,6 +42,8 @@ export default {
     online: 'Players online',
     pingLabel: 'Connection',
     ping: { 5: '5 bars', 4: '4 bars', 3: '3 bars', 2: '2 bars', 1: '1 bar', 0: 'Unreachable' },
+    max: 'Player limit',
+    onlyPreviewMotd: 'Name, player numbers and connection only affect the preview.',
     onlyPreview: 'These three settings only affect the preview and are not saved.',
     unreachable: "Can't connect to server",
     statusDisabled: 'enable-status is off: the server appears offline in the list.',
