@@ -1,1 +1,37 @@
-Hello World
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>server.properties Editor for Minecraft</title>
+  <meta name="description" content="Create, import and edit Minecraft server.properties files with a live MOTD preview. Runs entirely in your browser.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%2379553a' d='M0 0h8v8H0z'/%3E%3Cpath fill='%235d9c3a' d='M0 0h8v3H7v1H6V3H3v1H2V3H0z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <div>
+        <h1 data-i18n="app.title">server.properties Editor</h1>
+        <p data-i18n="app.subtitle">For Minecraft Java Edition servers</p>
+      </div>
+      <div id="language-toggle" class="language-toggle" role="group" aria-label="Language"></div>
+    </div>
+  </header>
+
+  <main id="app" class="wrap">
+    <p id="boot-message">Loading…</p>
+    <noscript><p>This editor needs JavaScript. / Dieser Editor benötigt JavaScript.</p></noscript>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p data-i18n="app.privacy">Everything runs in your browser. No file is uploaded.</p>
+    <p data-i18n="app.disclaimer">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+  </footer>
+
+  <!-- ES modules cannot be loaded from file://, so explain that instead of staying on "Loading…". -->
+  <script src="js/file-protocol-notice.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
