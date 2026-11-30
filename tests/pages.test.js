@@ -47,6 +47,18 @@ test('each page has one h1, its own title and description, and valid structured 
   assert.equal(descriptions.size, languagePages.length, 'descriptions must be unique');
 });
 
+test('every page has a description and a tab name with plain hyphens', () => {
+  for (const [file, html] of Object.entries(files)) {
+    if (!file.endsWith('.html')) continue;
+    assert.match(html, /<meta name="description" content="[^"]{100,170}">/, file);
+    assert.doesNotMatch(html.match(/<title>([^<]*)<\/title>/)[1], /[\u2013\u2014]|--/, file);
+  }
+  for (const { notFound, pages } of Object.values(dictionaries)) {
+    // the app sets these titles again after loading
+    for (const { title } of [notFound, ...Object.values(pages)]) assert.doesNotMatch(title, /[\u2013\u2014]|--/);
+  }
+});
+
 test('the sitemap lists every language page', () => {
   const listed = [...files['sitemap.xml'].matchAll(/<loc>([^<]+)</g)].map(([, url]) => url).sort();
   assert.deepEqual(listed, languagePages.map(({ language, page }) => SITE_URL + pagePath(language, page)).sort());

@@ -188,6 +188,7 @@ export function errorDocument(context, { hero, main }) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   ${CONTENT_SECURITY_POLICY}
   <title>${text('notFound.title')}</title>
+  <meta name="description" content="${text('notFound.description')}">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#459ff3">
 

@@ -36,7 +36,8 @@ export default {
     sample: 'Sample',
   },
   notFound: {
-    title: 'Page not found – Minecraft Server Utilities',
+    title: 'Page not found - Minecraft Server Utilities',
+    description: 'This page does not exist. Head back to the free Minecraft server tools: server.properties editor, MOTD generator, server icon maker and color codes.',
     h1: '404 – Block not found',
     subtitle: 'This page does not exist. Maybe someone mined it.',
     text: 'Check the address for typos or head back to spawn.',
@@ -44,7 +45,7 @@ export default {
   },
   pages: {
     home: {
-      title: 'Minecraft Server Utilities – Free Online Tools',
+      title: 'Minecraft Server Utilities - Free Online Tools',
       description: 'Free tools for Minecraft servers: server.properties editor, MOTD generator, server icon maker and color codes. No account, runs in your browser.',
       h1: 'Minecraft Server Utilities',
       subtitle: 'Small, simple tools for your Minecraft server. Pick the one you need right now.',
@@ -78,7 +79,7 @@ export default {
       },
     },
     editor: {
-      title: 'Minecraft server.properties Editor – Free Online',
+      title: 'Minecraft server.properties Editor - Free Online',
       description: 'Create and edit server.properties for Minecraft Java {first} to {latest} online: import, explanations, validation, MOTD preview and download.',
       h1: 'server.properties Editor',
       subtitle: 'Import a file or start fresh, change the settings, download.',
@@ -98,7 +99,7 @@ export default {
     },
     motd: {
       title: 'Minecraft MOTD Generator with Live Preview',
-      description: 'Design a Minecraft MOTD with colours and formatting, preview it live in the server list and copy it for server.properties or plugins. Free.',
+      description: 'Design a Minecraft MOTD with colors and formatting, preview it live in the server list and copy it for server.properties or plugins. Free.',
       h1: 'Minecraft MOTD Generator',
       subtitle: 'Design the message players see in the server list.',
       stepsTitle: 'How to put the MOTD on your server',
@@ -116,7 +117,7 @@ export default {
       },
     },
     icon: {
-      title: 'Minecraft Server Icon Maker – 64×64 PNG',
+      title: 'Minecraft Server Icon Maker - 64×64 PNG',
       description: 'Make a Minecraft server icon online: upload a picture, crop it, see it in the server list and download it as a 64×64 pixel server-icon.png.',
       h1: 'Minecraft Server Icon Maker',
       subtitle: 'Turn any picture into a fitting server-icon.png in seconds.',
@@ -136,7 +137,7 @@ export default {
     },
     colors: {
       title: 'Minecraft Color Codes & Formatting Codes',
-      description: 'All Minecraft color codes and formatting codes with § sign, \\u00A7 spelling and hex value to copy, for MOTDs, signs and server plugins.',
+      description: 'All Minecraft color codes and formatting codes with samples, hex values and the spelling for server.properties and plugins. Look them up and copy.',
       h1: 'Minecraft Color Codes',
       subtitle: 'All Java Edition colours and formats at a glance, ready to copy.',
       faqTitle: 'Questions about color codes',

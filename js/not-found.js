@@ -18,6 +18,7 @@ const i18n = createI18n(dictionaries, { initial: Object.hasOwn(dictionaries, fol
 function translate() {
   translateDocument({ i18n, siteRoot, params });
   document.title = i18n.t('notFound.title');
+  document.querySelector('meta[name="description"]').content = i18n.t('notFound.description');
 }
 
 // switching stays on this page, so the visitor sees the message in the other language

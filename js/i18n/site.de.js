@@ -36,7 +36,8 @@ export default {
     sample: 'Beispiel',
   },
   notFound: {
-    title: 'Seite nicht gefunden – Minecraft Server Utilities',
+    title: 'Seite nicht gefunden - Minecraft Server Utilities',
+    description: 'Diese Seite gibt es nicht. Zurück zu den kostenlosen Minecraft-Server-Tools: server.properties Editor, MOTD-Generator, Server-Icon und Farbcodes.',
     h1: '404 – Block nicht gefunden',
     subtitle: 'Diese Seite gibt es nicht. Vielleicht wurde sie abgebaut.',
     text: 'Prüfe die Adresse auf Tippfehler oder geh zurück an den Spawnpunkt.',
@@ -44,7 +45,7 @@ export default {
   },
   pages: {
     home: {
-      title: 'Minecraft Server Utilities – Kostenlose Online-Tools',
+      title: 'Minecraft Server Utilities - Kostenlose Online-Tools',
       description: 'Kostenlose Tools für Minecraft-Server: server.properties Editor, MOTD-Generator, Server-Icon-Ersteller und Farbcodes. Ohne Anmeldung, direkt im Browser.',
       h1: 'Minecraft Server Utilities',
       subtitle: 'Kleine, einfache Werkzeuge für deinen Minecraft-Server – such dir aus, was du gerade brauchst.',
@@ -78,7 +79,7 @@ export default {
       },
     },
     editor: {
-      title: 'Minecraft server.properties Editor – Online & kostenlos',
+      title: 'Minecraft server.properties Editor - Online & kostenlos',
       description: 'server.properties für Minecraft Java {first} bis {latest} online erstellen und bearbeiten: Import, Erklärungen, Prüfung, MOTD-Vorschau und Download.',
       h1: 'server.properties Editor',
       subtitle: 'Datei importieren oder neu erstellen, Einstellungen ändern, herunterladen.',
@@ -116,7 +117,7 @@ export default {
       },
     },
     icon: {
-      title: 'Minecraft Server-Icon erstellen – 64×64 PNG',
+      title: 'Minecraft Server-Icon erstellen - 64×64 PNG',
       description: 'Minecraft Server-Icon online erstellen: Bild hochladen, zuschneiden, in der Serverliste ansehen und als server-icon.png in 64×64 Pixeln herunterladen.',
       h1: 'Minecraft Server-Icon erstellen',
       subtitle: 'Aus jedem Bild wird in Sekunden eine passende server-icon.png.',
@@ -136,7 +137,7 @@ export default {
     },
     colors: {
       title: 'Minecraft Farbcodes & Formatierungscodes',
-      description: 'Alle Minecraft Farbcodes und Formatierungscodes mit §-Zeichen, \\u00A7-Schreibweise und Hex-Wert zum Kopieren – für MOTD, Schilder und Plugins.',
+      description: 'Alle Minecraft Farbcodes und Formatierungscodes mit Beispiel, Hex-Wert und Schreibweise für server.properties und Plugins. Nachschlagen und kopieren.',
       h1: 'Minecraft Farbcodes',
       subtitle: 'Alle Farben und Formate der Java Edition auf einen Blick, zum Kopieren.',
       faqTitle: 'Fragen zu den Farbcodes',
