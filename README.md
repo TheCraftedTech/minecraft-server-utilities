@@ -127,6 +127,10 @@ Einmalig von Hand zu erledigen:
 - Die Vorschau ist eine Nachbildung mit eigener Pixelschrift. Zeichen ohne eigenes Zeichenbild werden mit einer Systemschrift dargestellt, ihre Breite kann abweichen.
 - Beim Export werden Sonderzeichen als `\uXXXX` geschrieben, damit auch Versionen vor 1.20 sie richtig lesen. Kommentare einer importierten Datei werden nicht übernommen.
 
+## Lizenz
+
+[MIT](LICENSE) © 2026 TheCraftedTech. Minecraft ist eine Marke von Microsoft; die Lizenz gibt keine Rechte daran.
+
 ---
 
 Gebaut von [TheCraftedTech](https://thecraftedtech.github.io/). Kein offizielles Minecraft-Produkt. Weder von Mojang noch von Microsoft genehmigt oder mit ihnen verbunden.

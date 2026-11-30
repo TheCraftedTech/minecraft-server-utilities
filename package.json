@@ -1,6 +1,7 @@
 {
   "name": "minecraft-server-utilities",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "test": "node --test tests/*.test.js",
