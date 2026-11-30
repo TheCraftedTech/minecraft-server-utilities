@@ -25,7 +25,10 @@ export function createMotdPreview(i18n) {
   const note = el('p', { class: 'preview-note', role: 'status' });
   const stage = el('div', { class: 'preview-stage' }, canvas);
   let controls = el('div', { class: 'preview-controls' });
-  const element = el('section', { class: 'preview' }, stage, note, controls);
+  // collapsed by default so that the pinned preview stays small
+  const summary = el('summary');
+  const settings = el('details', { class: 'preview-settings' }, summary, controls);
+  const element = el('section', { class: 'preview' }, stage, note, settings);
 
   let frame = null;
   let lastFrame = 0;
@@ -82,6 +85,10 @@ export function createMotdPreview(i18n) {
   }
 
   new ResizeObserver(resize).observe(stage);
+  // jump targets need to know how much of the window the pinned preview covers
+  new ResizeObserver(() => {
+    if (element.offsetHeight) document.documentElement.style.setProperty('--preview-height', `${element.offsetHeight}px`);
+  }).observe(element);
 
   function field(labelKey, control) {
     return el('label', { class: 'preview-control' }, el('span', {}, i18n.t(labelKey)), control);
@@ -124,6 +131,7 @@ export function createMotdPreview(i18n) {
     /** Re-creates the translated controls, e.g. after a language change. */
     translate() {
       element.setAttribute('aria-label', i18n.t('preview.title'));
+      summary.textContent = i18n.t('preview.settings');
       buildControls();
       paint();
     },

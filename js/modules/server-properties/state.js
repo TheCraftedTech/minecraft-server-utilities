@@ -55,7 +55,14 @@ export function createState(initialVersion = LATEST_VERSION) {
     return entries.sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
   }
 
-  function replaceDocument(entries, name) {
+  function selectVersion(next) {
+    version = next;
+    schema = getSchema(version);
+    definitions = new Map(schema.map((definition) => [definition.key, definition]));
+  }
+
+  function replaceDocument(entries, name, targetVersion = version) {
+    selectVersion(targetVersion);
     values.clear();
     inclusion.clear();
     for (const [key, value] of entries) values.set(key, value);
@@ -76,10 +83,15 @@ export function createState(initialVersion = LATEST_VERSION) {
 
     setVersion(next) {
       if (next === version) return;
-      version = next;
-      schema = getSchema(version);
-      definitions = new Map(schema.map((definition) => [definition.key, definition]));
-      emit({ type: 'version' });
+      const previous = version;
+      const before = new Set(definitions.keys());
+      selectVersion(next);
+      emit({
+        type: 'version',
+        previous,
+        added: schema.map((definition) => definition.key).filter((key) => !before.has(key)),
+        removed: [...before].filter((key) => !definitions.has(key)),
+      });
     },
     set(key, value) {
       values.set(key, value);
@@ -92,7 +104,8 @@ export function createState(initialVersion = LATEST_VERSION) {
       emit({ type: 'inclusion', key });
     },
     createNew: () => replaceDocument([], null),
-    load: (entries, name) => replaceDocument(entries, name),
+    /** Replaces the document and, in the same step, may switch the version. */
+    load: (entries, name, targetVersion) => replaceDocument(entries, name, targetVersion),
     markSaved() { dirty = false; },
     subscribe(listener) {
       listeners.add(listener);

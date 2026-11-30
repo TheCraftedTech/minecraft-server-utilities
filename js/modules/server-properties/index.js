@@ -2,10 +2,13 @@
 import { el } from '../../core/dom.js';
 import { downloadTextFile } from '../../core/download.js';
 import { createMotdPreview } from '../motd-preview/index.js';
+import { createServerIcon } from '../server-icon/index.js';
+import { detectVersion } from './detect.js';
 import { decodeBytes, parseProperties, serializeProperties } from './format.js';
 import { isKnownKey } from './schema.js';
 import { createState } from './state.js';
 import { editorView } from './ui/editorView.js';
+import { noticeBox } from './ui/notice.js';
 import { startView } from './ui/startView.js';
 
 const MAX_FILE_BYTES = 1024 * 1024;
@@ -13,12 +16,20 @@ const MAX_FILE_BYTES = 1024 * 1024;
 export function mountServerProperties(root, { i18n }) {
   const state = createState();
   const preview = createMotdPreview(i18n);
+  let editor = null;
+  const serverIcon = createServerIcon(i18n, {
+    onChange: (canvas) => {
+      preview.setIcon(canvas);
+      editor?.refreshIcon();
+    },
+  });
   const alert = el('p', { class: 'alert', role: 'alert', hidden: true });
   const content = el('div');
   root.append(alert, content);
 
   let editing = false;
-  let editor = null;
+  let notice = null; // data of the message shown above the form
+  let silent = false; // true while a version change must not create a notice
 
   function showError(message) {
     alert.textContent = message ?? '';
@@ -26,14 +37,37 @@ export function mountServerProperties(root, { i18n }) {
     if (message) alert.scrollIntoView({ block: 'nearest' });
   }
 
+  function buildNotice() {
+    return notice && noticeBox({
+      i18n,
+      notice,
+      onUndo: (version) => {
+        silent = true;
+        notice = null;
+        state.setVersion(version);
+        silent = false;
+      },
+      onClose: () => {
+        notice = null;
+        content.querySelector('.notice')?.remove();
+      },
+    });
+  }
+
   function render() {
+    editor?.destroy();
+    editor = null;
+    document.body.dataset.view = editing ? 'editor' : 'start';
     if (editing) {
-      editor = editorView({ i18n, state, preview, onCreate: createNew, onFile: importFile, onExport: exportFile });
-      content.replaceChildren(editor.element);
       preview.translate();
+      serverIcon.translate();
+      const next = editorView({
+        i18n, state, preview, serverIcon, notice: buildNotice(), onCreate: createNew, onFile: importFile, onExport: exportFile,
+      });
+      content.replaceChildren(next.element);
+      editor = next;
       editor.refresh();
     } else {
-      editor = null;
       content.replaceChildren(startView({
         i18n,
         version: state.version,
@@ -46,12 +80,20 @@ export function mountServerProperties(root, { i18n }) {
 
   const mayDiscard = () => !state.dirty || window.confirm(i18n.t('toolbar.discard'));
 
+  /** Switches to the editor and shows its top, below the page header. */
+  function openEditor(change) {
+    const entering = !editing;
+    editing = true;
+    change();
+    if (entering) window.scrollTo(0, 0);
+    else content.scrollIntoView({ block: 'start' });
+  }
+
   function createNew() {
     if (!mayDiscard()) return;
     showError(null);
-    editing = true;
-    state.createNew();
-    window.scrollTo(0, 0);
+    notice = null;
+    openEditor(() => state.createNew());
   }
 
   async function importFile(file) {
@@ -65,9 +107,12 @@ export function mountServerProperties(root, { i18n }) {
     }
     if (![...entries.keys()].some(isKnownKey)) return showError(i18n.t('import.invalid', { name: file.name }));
     if (!mayDiscard()) return undefined;
-    editing = true;
-    state.load(entries, file.name);
-    window.scrollTo(0, 0);
+    const detected = detectVersion(entries, state.version);
+    // a sparse file that fits the selected version says nothing worth reporting
+    notice = detected.complete || detected.version !== state.version
+      ? { type: 'detected', previous: state.version, ...detected }
+      : null;
+    openEditor(() => state.load(entries, file.name, detected.version));
     return undefined;
   }
 
@@ -81,6 +126,9 @@ export function mountServerProperties(root, { i18n }) {
   state.subscribe((change) => {
     if (change.type === 'document') render();
     else if (change.type === 'version') {
+      if (!silent) {
+        notice = editing ? { type: 'switched', version: state.version, added: change.added, removed: change.removed } : null;
+      }
       const { scrollY } = window;
       render();
       window.scrollTo(0, scrollY);

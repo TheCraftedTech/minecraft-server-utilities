@@ -1,0 +1,256 @@
+/**
+ * Original pixel art used for icons, logo and favicons. Each icon is a list of
+ * rows; every character picks a colour from PALETTE, '.' stays transparent.
+ */
+const PALETTE = {
+  k: '#1d130c', w: '#ffffff', W: '#dbe4ea', s: '#a7b4bf', S: '#6b7885',
+  g: '#6fcf3f', G: '#4a9c2b', D: '#34701f',
+  b: '#a8744a', B: '#7f5535', n: '#5a3a22',
+  y: '#ffd83d', Y: '#e2a313', o: '#ff8c2e',
+  r: '#e8443a', R: '#a92a24',
+  c: '#4fd8e8', C: '#2196b8', u: '#3f7de0', U: '#27529e',
+  p: '#f2b48a', P: '#d18b62',
+};
+
+export const ICONS = {
+  logo: [
+    'gggggggggggggggg',
+    'ggGgggggGggkkkgg',
+    'gGGGgGgGGGkrrRkg',
+    'GGDGGGDGGkyrrkGG',
+    'DbGDbGbDkyyYkbDb',
+    'bbDbbDbkyyYkbbbb',
+    'bBbbbbkyyYkbbBbb',
+    'bbbbBkyyYkbbbbbb',
+    'bbbbkyyYkbbBbbbb',
+    'bBbkyyYkbbbbbbbb',
+    'bbkpyYkbbbbbbbBb',
+    'bbkppkbbbbBbbbbb',
+    'bbkkkbbbbbbbbbbb',
+    'bBbbbbbbbbbbbBbb',
+    'bbbbBbbbbbbbbbbb',
+    'nnnnnnnnnnnnnnnn',
+  ],
+  general: [
+    'gggggggggggg',
+    'ggGgggGgggGg',
+    'GGGGGGGGGGGG',
+    'DbDDbDbbDbDD',
+    'bbbbbbbbbbbb',
+    'bbBbbbbbBbbb',
+    'bbbbbBbbbbbb',
+    'bBbbbbbbbbBb',
+    'bbbbbbbBbbbb',
+    'bbBbbbbbbbbb',
+    'bbbbbBbbbBbb',
+    'nnnnnnnnnnnn',
+  ],
+  gameplay: [
+    '.........kkk',
+    '........kwck',
+    '.......kwcCk',
+    '......kwcCk.',
+    '.....kwcCk..',
+    '.kk.kwcCk...',
+    '.kCkwcCk....',
+    '..kCcCk.....',
+    '..kkCk......',
+    '.kbkkCk.....',
+    'kbnk.kk.....',
+    'kkk.........',
+  ],
+  players: [
+    'nnnnnnnnnnnn',
+    'nnnnnnnnnnnn',
+    'nnnnnnnnnnnn',
+    'nppppppppppn',
+    'pppppppppppp',
+    'pwwuppppuwwp',
+    'pwwuppppuwwp',
+    'pppppPPppppp',
+    'ppppPPPPpppp',
+    'pppnppppnppp',
+    'pppnnnnnnppp',
+    'PPPPPPPPPPPP',
+  ],
+  world: [
+    '....kkkk....',
+    '..kkuggukk..',
+    '.kuugggguuk.',
+    '.kugggguuuk.',
+    'kuuggguuuguk',
+    'kuuugguuggGk',
+    'kuuuguuugggk',
+    'kuuuuuuuuggk',
+    '.kuggguuuGk.',
+    '.kUUgGuuUUk.',
+    '..kkUUUUkk..',
+    '....kkkk....',
+  ],
+  performance: [
+    '......kkkk..',
+    '.....kyyyk..',
+    '....kyyyk...',
+    '...kyyyk....',
+    '..kyyyykkkk.',
+    '.kyyyyyyyyk.',
+    '.kkkkyyyYk..',
+    '....kyyYk...',
+    '...kyyYk....',
+    '..kyYkk.....',
+    '..kYk.......',
+    '..kk........',
+  ],
+  resourcePack: [
+    '............',
+    '.kkkkkkkkkk.',
+    'kbbbbbbbbbbk',
+    'kbBBBBBBBBbk',
+    'kbbbbyybbbbk',
+    'kkkkkyykkkkk',
+    'kbbbbyYbbbbk',
+    'kbBBBBBBBBbk',
+    'kbbbbbbbbbbk',
+    'kbBBBBBBBBbk',
+    'kkkkkkkkkkkk',
+    '............',
+  ],
+  remote: [
+    'kkkkkkkkkkkk',
+    'kSSSSSSSSSSk',
+    'kSkkkkkkkkSk',
+    'kSkgkkkkkkSk',
+    'kSkkgkkkkkSk',
+    'kSkgkkkkkkSk',
+    'kSkkkkgggkSk',
+    'kSkkkkkkkkSk',
+    'kSSSSSSSSSSk',
+    'kkkkkkkkkkkk',
+    '....kSSk....',
+    '..kkkkkkkk..',
+  ],
+  advanced: [
+    '.....kk.....',
+    '..k.kssk.k..',
+    '.kskksskksk.',
+    '..kssssssk..',
+    '.kkssSSsskk.',
+    'kssSkkkkSssk',
+    'kssSkkkkSssk',
+    '.kkssSSsskk.',
+    '..kssssssk..',
+    '.kskksskksk.',
+    '..k.kssk.k..',
+    '.....kk.....',
+  ],
+  preserved: [
+    '..kkkkkk....',
+    '..kwwwwkk...',
+    '..kwwwwkwk..',
+    '..kwwwwkkkk.',
+    '..kwSSSwwwk.',
+    '..kwwwwwwwk.',
+    '..kwSSSSSwk.',
+    '..kwwwwwwwk.',
+    '..kwSSSSwwk.',
+    '..kwwwwwwwk.',
+    '..kkkkkkkkk.',
+    '............',
+  ],
+  icon: [
+    'kkkkkkkkkkkk',
+    'kcccccccccck',
+    'kcccccccyyck',
+    'kcccccccyyck',
+    'kcccccccccck',
+    'kccgccccccck',
+    'kcgggcccgcck',
+    'kgggggcgggck',
+    'kggggggggggk',
+    'kGGGGGGGGGGk',
+    'kkkkkkkkkkkk',
+    '............',
+  ],
+  import: [
+    '.....kk.....',
+    '....kyyk....',
+    '...kyyyyk...',
+    '..kkkyykkk..',
+    '....kyyk....',
+    '....kkkk....',
+    'kkkkkkkkkkkk',
+    'kbbbbbbbbbbk',
+    'kbBBBssBBBbk',
+    'kbbbbssbbbbk',
+    'kbbbbbbbbbbk',
+    'kkkkkkkkkkkk',
+  ],
+  create: [
+    '....kkkk....',
+    '....kggk....',
+    '....kggk....',
+    '....kggk....',
+    'kkkkkggkkkkk',
+    'kggggggggggk',
+    'kGGGGggGGGGk',
+    'kkkkkggkkkkk',
+    '....kggk....',
+    '....kggk....',
+    '....kGGk....',
+    '....kkkk....',
+  ],
+  motd: [
+    'kkkkkkkkkkkk',
+    'kwwwwwwwwwwk',
+    'kwrrwoowyywk',
+    'kwwwwwwwwwwk',
+    'kwggwccwuuwk',
+    'kwwwwwwwwwwk',
+    'kkkkkwwkkkkk',
+    '...kwwk.....',
+    '...kwk......',
+    '...kk.......',
+    '............',
+    '............',
+  ],
+  shield: [
+    'kkkkkkkkkkkk',
+    'kggggggGGGGk',
+    'kgggggGGGGGk',
+    'kggggggGwGGk',
+    'kggggggwwGGk',
+    'kgwggGwwGGGk',
+    'kgwwgwwGGGGk',
+    '.kgwwwGGGGk.',
+    '.kggwGGGGGk.',
+    '..kggGGGGk..',
+    '...kkGGkk...',
+    '.....kk.....',
+  ],
+};
+
+/** One SVG path per colour, with horizontal runs merged. */
+export function iconMarkup(name, { className = 'pixel-icon' } = {}) {
+  const rows = ICONS[name];
+  const paths = new Map();
+  rows.forEach((row, y) => {
+    for (const run of row.matchAll(/([^.])\1*/g)) {
+      const [pixels, code] = run;
+      const color = PALETTE[code];
+      paths.set(color, `${paths.get(color) ?? ''}M${run.index} ${y}h${pixels.length}v1h-${pixels.length}z`);
+    }
+  });
+  const size = Math.max(rows.length, ...rows.map((row) => row.length));
+  const body = [...paths].map(([color, d]) => `<path fill="${color}" d="${d}"/>`).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" class="${className}" viewBox="0 0 ${size} ${size}" shape-rendering="crispEdges" aria-hidden="true" focusable="false">${body}</svg>`;
+}
+
+/** DOM element of a decorative icon. Only ever renders the constant art above. */
+export function icon(name, options) {
+  const template = document.createElement('template');
+  template.innerHTML = iconMarkup(name, options);
+  return template.content.firstChild;
+}
+
+/** @returns {(string | null)[][]} colour grid, for rasterising favicons */
+export const iconPixels = (name) => ICONS[name].map((row) => Array.from(row, (code) => PALETTE[code] ?? null));

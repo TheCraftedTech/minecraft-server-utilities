@@ -11,10 +11,11 @@ function readStored() {
 
 /**
  * @param {Record<string, object>} dictionaries
- * @param {string} fallback language used if the browser's is not available
+ * @param {{ initial?: string, fallback?: string }} [options] `initial` wins over the
+ *        stored choice and the browser language, e.g. for a language specific URL
  */
-export function createI18n(dictionaries, fallback = 'en') {
-  const preferred = readStored() ?? navigator.language.slice(0, 2);
+export function createI18n(dictionaries, { initial, fallback = 'en' } = {}) {
+  const preferred = initial ?? readStored() ?? navigator.language.slice(0, 2);
   let language = Object.hasOwn(dictionaries, preferred) ? preferred : fallback;
   const listeners = new Set();
 

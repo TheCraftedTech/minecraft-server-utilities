@@ -1,5 +1,5 @@
 /** Version aware access to the property catalog: resolving, normalising, validating. */
-import { isInRange } from '../../core/version.js';
+import { compareVersions, isInRange } from '../../core/version.js';
 import { PROPERTIES } from './catalog.js';
 
 const BY_KEY = new Map(PROPERTIES.map((property) => [property.key, property]));
@@ -8,6 +8,16 @@ export const isKnownKey = (key) => BY_KEY.has(key);
 
 function isAvailable(property, version) {
   return isInRange(version, property) && !property.except?.includes(version);
+}
+
+/**
+ * Why a known key is (not) part of a version.
+ * @returns {'supported' | 'future' | 'removed'}
+ */
+export function getAvailability(key, version) {
+  const property = BY_KEY.get(key);
+  if (isAvailable(property, version)) return 'supported';
+  return property.until && compareVersions(version, property.until) >= 0 ? 'removed' : 'future';
 }
 
 /** Merges the variants matching `version` into the base definition. */
