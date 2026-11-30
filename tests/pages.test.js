@@ -62,7 +62,9 @@ test('every local link, file and image resolves', () => {
     if (!file.endsWith('.html')) continue;
     for (const [, url] of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
       if (/^(https?:|data:|#)/.test(url)) continue;
-      check(new URL(url, `file:///site/${file}`).pathname.replace('/site/', ''), file);
+      // the error page links from the domain root, all others relatively
+      const { pathname } = new URL(url, `file:///site/${file}`);
+      check(pathname.replace('/site/', '').replace(new URL(SITE_URL).pathname, ''), file);
     }
   }
   for (const [, url] of Object.values(files).join('').matchAll(/(?:content="|<image:loc>|"image": ")(https:[^"<]+\.(?:png|webp))/g)) {
@@ -70,6 +72,17 @@ test('every local link, file and image resolves', () => {
   }
   for (const [, url] of read('css/styles.css').matchAll(/url\("\.\.\/([^"]+)"\)/g)) check(url, 'css');
   assert.deepEqual(missing, []);
+});
+
+test('the error page works under any address and stays out of search results', () => {
+  const html = files['404.html'];
+  const base = new URL(SITE_URL).pathname;
+  assert.ok(html.includes('<meta name="robots" content="noindex">'));
+  assert.ok(!html.includes('rel="canonical"'));
+  for (const [, url] of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
+    assert.ok(/^(https?:|#)/.test(url) || url.startsWith(base), `not absolute: ${url}`);
+  }
+  assert.deepEqual(Object.keys(de.notFound), Object.keys(en.notFound));
 });
 
 test('both languages offer the same pages', () => {
@@ -90,7 +103,8 @@ test('the pixel font covers all headings and buttons', () => {
         ...Object.values(page.features ?? {}).map((feature) => feature.title),
         ...Object.values(page.tools ?? {}).flatMap((tool) => [tool.title, tool.button]),
       ]),
-      dictionary.export.button, dictionary.serverIcon.download, dictionary.serverIcon.title,
+      dictionary.notFound.h1, dictionary.notFound.button,
+      dictionary.export.button,dictionary.serverIcon.download, dictionary.serverIcon.title,
       dictionary.motdPage.editorTitle, dictionary.motdPage.outputTitle, dictionary.motdPage.useInEditor,
       dictionary.copy.action, dictionary.copy.done, dictionary.colorPage.sample,
     ];

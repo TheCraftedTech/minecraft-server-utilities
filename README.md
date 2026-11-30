@@ -20,6 +20,8 @@ Reines HTML, CSS und JavaScript ohne Abhängigkeiten. Dateien und Bilder verlass
 
 Die Adresse `/` leitet je nach gespeicherter Wahl oder Browsersprache auf `/de/` oder `/en/` weiter.
 
+Unbekannte Adressen zeigen `404.html` in der passenden Sprache. Die Seite nutzt feste Pfade ab `/minecraft-server-utilities/` und sieht deshalb nur unter diesem Pfad richtig aus, nicht beim lokalen Start im Projektordner.
+
 Icon und MOTD wandern innerhalb eines Browser-Tabs zwischen den Werkzeugen mit.
 
 ### Editor im Detail
@@ -53,7 +55,7 @@ GitHub Pages leitet die **alte Adresse nicht weiter**. Deshalb am besten umbenen
 
 ## Ändern und bauen
 
-`index.html`, alles in `de/` und `en/`, `sitemap.xml` und `site.webmanifest` werden **erzeugt**. Nicht von Hand ändern, sondern:
+`index.html`, `404.html`, alles in `de/` und `en/`, `sitemap.xml` und `site.webmanifest` werden **erzeugt**. Nicht von Hand ändern, sondern:
 
 | Was ändern | Wo | Danach |
 |---|---|---|
@@ -81,6 +83,7 @@ de/, en/                     erzeugte Seiten
 js/
   main.js                    Rahmen jeder Seite: Sprache, Links, Laden des Werkzeugs
   redirect.js                Weiterleitung der Adresse /
+  not-found.js               Sprache der Fehlerseite
   core/                      Seitenplan, DOM-Helfer, i18n, Pixel-Art, Übergabe zwischen Seiten
   i18n/                      alle Texte (site.*.js: Seiteninhalte)
   modules/

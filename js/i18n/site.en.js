@@ -35,6 +35,13 @@ export default {
     columns: { sample: 'Sample', name: 'Name', code: 'Code', escaped: 'In server.properties', ampersand: 'Plugins', hex: 'Hex' },
     sample: 'Sample',
   },
+  notFound: {
+    title: 'Page not found – Minecraft Server Utilities',
+    h1: '404 – Block not found',
+    subtitle: 'This page does not exist. Maybe someone mined it.',
+    text: 'Check the address for typos or head back to spawn.',
+    button: 'Back to home',
+  },
   pages: {
     home: {
       title: 'Minecraft Server Utilities – Free Online Tools',

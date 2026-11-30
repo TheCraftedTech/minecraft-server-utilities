@@ -5,7 +5,7 @@
 import { iconMarkup } from '../js/core/pixelArt.js';
 import { LANGUAGE_CODES, pagePath, PAGES, TOOLS } from '../js/core/site.js';
 import { COLORS, STYLES } from '../js/modules/motd/motd.js';
-import { absolute, createContext, DEFAULT_LANGUAGE, DICTIONARIES, document, escapeHtml, icons, urlOf } from './layout.mjs';
+import { absolute, createContext, DEFAULT_LANGUAGE, DICTIONARIES, document, errorDocument, escapeHtml, icons, urlOf } from './layout.mjs';
 import { LAST_MODIFIED, OWNER, SITE_URL } from './site.config.mjs';
 
 const entries = (context, key) => Object.keys(key.split('.').reduce((node, part) => node[part], context.dictionary));
@@ -244,7 +244,26 @@ const RENDERERS = {
 
 export const renderPage = (language, page) => RENDERERS[page](createContext(language, page));
 
-// ── Root, sitemap, manifest ────────────────────────────────────────────────
+// ── Error page, root, sitemap, manifest ────────────────────────────────────
+
+/** Pre-rendered in English; js/not-found.js switches to the visitor's language. */
+export function renderNotFound() {
+  const context = createContext(DEFAULT_LANGUAGE, 'notFound', new URL(SITE_URL).pathname);
+  const { tr, text, link } = context;
+  const hero = `<div class="wrap hero-body">
+      ${tr('h1', 'notFound.h1')}
+      ${tr('p', 'notFound.subtitle')}
+    </div>`;
+  const card = `    <div class="wrap not-found">
+      <div class="panel not-found-card">
+        ${iconMarkup('missing', { className: 'pixel-icon icon-missing' })}
+        ${tr('p', 'notFound.text')}
+        ${link('home', text('notFound.button'), ' class="button button-primary" data-i18n="notFound.button"')}
+      </div>
+    </div>`;
+  const main = [card, toolCards(context, 'pages.home.toolsTitle')].join('\n\n');
+  return errorDocument(context, { hero, main });
+}
 
 /** The bare address: forwards to the visitor's language, with plain links as a fallback. */
 export function renderRoot() {
@@ -324,6 +343,7 @@ export function renderAll() {
     Object.keys(PAGES).map((page) => [`${pagePath(language, page)}index.html`, renderPage(language, page)]));
   return {
     'index.html': renderRoot(),
+    '404.html': renderNotFound(),
     ...Object.fromEntries(pages),
     'sitemap.xml': renderSitemap(),
     'site.webmanifest': renderManifest(),
