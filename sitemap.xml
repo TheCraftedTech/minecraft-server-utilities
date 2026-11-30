@@ -1,23 +1,87 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://thecraftedtech.github.io/mc-server-editor/</loc>
+    <loc>https://thecraftedtech.github.io/mc-server-editor/en/</loc>
     <lastmod>2026-11-30</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://thecraftedtech.github.io/mc-server-editor/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thecraftedtech.github.io/mc-server-editor/en/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://thecraftedtech.github.io/mc-server-editor/de/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://thecraftedtech.github.io/mc-server-editor/"/>
+    <image:image><image:loc>https://thecraftedtech.github.io/mc-server-editor/assets/screenshots/editor-en.webp</image:loc></image:image>
     <image:image><image:loc>https://thecraftedtech.github.io/mc-server-editor/assets/screenshots/motd-en.webp</image:loc></image:image>
-    <image:image><image:loc>https://thecraftedtech.github.io/mc-server-editor/assets/screenshots/settings-en.webp</image:loc></image:image>
     <image:image><image:loc>https://thecraftedtech.github.io/mc-server-editor/assets/screenshots/icon-en.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://thecraftedtech.github.io/mc-server-editor/en/server-properties-editor/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thecraftedtech.github.io/mc-server-editor/en/server-properties-editor/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://thecraftedtech.github.io/mc-server-editor/de/server-properties-editor/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thecraftedtech.github.io/mc-server-editor/en/server-properties-editor/"/>
+    <image:image><image:loc>https://thecraftedtech.github.io/mc-server-editor/assets/social/editor-en.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://thecraftedtech.github.io/mc-server-editor/en/motd-generator/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thecraftedtech.github.io/mc-server-editor/en/motd-generator/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://thecraftedtech.github.io/mc-server-editor/de/motd-generator/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thecraftedtech.github.io/mc-server-editor/en/motd-generator/"/>
+    <image:image><image:loc>https://thecraftedtech.github.io/mc-server-editor/assets/social/motd-en.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://thecraftedtech.github.io/mc-server-editor/en/server-icon-maker/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thecraftedtech.github.io/mc-server-editor/en/server-icon-maker/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://thecraftedtech.github.io/mc-server-editor/de/server-icon-maker/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thecraftedtech.github.io/mc-server-editor/en/server-icon-maker/"/>
+    <image:image><image:loc>https://thecraftedtech.github.io/mc-server-editor/assets/social/icon-en.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://thecraftedtech.github.io/mc-server-editor/en/color-codes/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thecraftedtech.github.io/mc-server-editor/en/color-codes/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://thecraftedtech.github.io/mc-server-editor/de/color-codes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thecraftedtech.github.io/mc-server-editor/en/color-codes/"/>
+    <image:image><image:loc>https://thecraftedtech.github.io/mc-server-editor/assets/social/colors-en.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://thecraftedtech.github.io/mc-server-editor/de/</loc>
     <lastmod>2026-11-30</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://thecraftedtech.github.io/mc-server-editor/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thecraftedtech.github.io/mc-server-editor/en/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://thecraftedtech.github.io/mc-server-editor/de/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://thecraftedtech.github.io/mc-server-editor/"/>
+    <image:image><image:loc>https://thecraftedtech.github.io/mc-server-editor/assets/screenshots/editor-de.webp</image:loc></image:image>
     <image:image><image:loc>https://thecraftedtech.github.io/mc-server-editor/assets/screenshots/motd-de.webp</image:loc></image:image>
-    <image:image><image:loc>https://thecraftedtech.github.io/mc-server-editor/assets/screenshots/settings-de.webp</image:loc></image:image>
     <image:image><image:loc>https://thecraftedtech.github.io/mc-server-editor/assets/screenshots/icon-de.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://thecraftedtech.github.io/mc-server-editor/de/server-properties-editor/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thecraftedtech.github.io/mc-server-editor/en/server-properties-editor/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://thecraftedtech.github.io/mc-server-editor/de/server-properties-editor/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thecraftedtech.github.io/mc-server-editor/en/server-properties-editor/"/>
+    <image:image><image:loc>https://thecraftedtech.github.io/mc-server-editor/assets/social/editor-de.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://thecraftedtech.github.io/mc-server-editor/de/motd-generator/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thecraftedtech.github.io/mc-server-editor/en/motd-generator/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://thecraftedtech.github.io/mc-server-editor/de/motd-generator/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thecraftedtech.github.io/mc-server-editor/en/motd-generator/"/>
+    <image:image><image:loc>https://thecraftedtech.github.io/mc-server-editor/assets/social/motd-de.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://thecraftedtech.github.io/mc-server-editor/de/server-icon-maker/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thecraftedtech.github.io/mc-server-editor/en/server-icon-maker/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://thecraftedtech.github.io/mc-server-editor/de/server-icon-maker/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thecraftedtech.github.io/mc-server-editor/en/server-icon-maker/"/>
+    <image:image><image:loc>https://thecraftedtech.github.io/mc-server-editor/assets/social/icon-de.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://thecraftedtech.github.io/mc-server-editor/de/color-codes/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thecraftedtech.github.io/mc-server-editor/en/color-codes/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://thecraftedtech.github.io/mc-server-editor/de/color-codes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thecraftedtech.github.io/mc-server-editor/en/color-codes/"/>
+    <image:image><image:loc>https://thecraftedtech.github.io/mc-server-editor/assets/social/colors-de.png</image:loc></image:image>
   </url>
 </urlset>

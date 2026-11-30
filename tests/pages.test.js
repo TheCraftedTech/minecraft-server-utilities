@@ -1,55 +1,98 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { GLYPHS } from '../js/modules/motd-preview/font.js';
+import { ICONS } from '../js/core/pixelArt.js';
+import { LANGUAGE_CODES, pagePath, PAGES, TOOLS } from '../js/core/site.js';
+import { GLYPHS } from '../js/modules/motd/font.js';
 import de from '../js/i18n/de.js';
 import en from '../js/i18n/en.js';
-import { LANGUAGES, renderAll, SITE_URL } from '../tools/pages.mjs';
+import { renderAll } from '../tools/pages.mjs';
+import { SITE_URL } from '../tools/site.config.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8').replaceAll('\r\n', '\n');
 const files = renderAll();
+const languagePages = LANGUAGE_CODES.flatMap((language) =>
+  Object.keys(PAGES).map((page) => ({ language, page, file: `${pagePath(language, page)}index.html` })));
+const dictionaries = { de, en };
 
 test('generated files are up to date (run "npm run build")', () => {
   for (const [path, content] of Object.entries(files)) assert.equal(read(path), content, path);
 });
 
-test('each page has one h1, sensible snippet lengths and valid structured data', () => {
-  for (const { file, dictionary } of Object.values(LANGUAGES)) {
-    const html = files[file];
-    assert.equal(html.match(/<h1[\s>]/g).length, 1, file);
-    assert.ok(dictionary.app.documentTitle.length <= 60, `${file} title too long`);
-    const description = html.match(/<meta name="description" content="([^"]*)"/)[1];
-    assert.ok(description.length >= 100 && description.length <= 170, `${file} description: ${description.length}`);
-    const json = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
-    assert.deepEqual(json['@graph'].map((node) => node['@type']), ['WebApplication', 'FAQPage']);
-    assert.ok(!html.includes('{latest}') && !html.includes('{first}'), file);
-  }
+test('every page exists in every language and every tool has a card', () => {
+  for (const { file } of languagePages) assert.ok(files[file], file);
+  for (const page of Object.keys(PAGES)) assert.ok(ICONS[PAGES[page].icon], page);
+  for (const tool of TOOLS) assert.ok(en.pages.home.tools[tool] && de.pages.home.tools[tool], tool);
 });
 
-test('every referenced local file exists', () => {
-  const references = new Set();
-  for (const { file, base } of Object.values(LANGUAGES)) {
-    for (const [, url] of files[file].matchAll(/\s(?:href|src)="([^"#]+)"/g)) {
-      if (!/^(https?:|data:|\.\/?$|\.\.\/$)/.test(url) && !url.endsWith('/')) references.add(url.replace(base, ''));
+test('each page has one h1, its own title and description, and valid structured data', () => {
+  const titles = new Set();
+  const descriptions = new Set();
+  for (const { language, page, file } of languagePages) {
+    const html = files[file];
+    const { title, description } = dictionaries[language].pages[page];
+    assert.equal(html.match(/<h1[\s>]/g).length, 1, file);
+    assert.ok(title.length <= 60, `${file} title: ${title.length}`);
+    const filled = html.match(/<meta name="description" content="([^"]*)"/)[1];
+    assert.ok(filled.length >= 100 && filled.length <= 170, `${file} description: ${filled.length}`);
+    assert.ok(!html.includes('{latest}') && !html.includes('{first}'), file);
+    const json = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    assert.ok(json['@graph'].some((node) => node['@type'] === 'FAQPage'), file);
+    assert.ok(html.includes(`<link rel="canonical" href="${SITE_URL}${pagePath(language, page)}">`), file);
+    titles.add(title);
+    descriptions.add(description);
+  }
+  assert.equal(titles.size, languagePages.length, 'titles must be unique');
+  assert.equal(descriptions.size, languagePages.length, 'descriptions must be unique');
+});
+
+test('the sitemap lists every language page', () => {
+  const listed = [...files['sitemap.xml'].matchAll(/<loc>([^<]+)</g)].map(([, url]) => url).sort();
+  assert.deepEqual(listed, languagePages.map(({ language, page }) => SITE_URL + pagePath(language, page)).sort());
+});
+
+test('every local link, file and image resolves', () => {
+  const missing = [];
+  const check = (path, from) => {
+    const target = path === '' || path.endsWith('/') ? `${path}index.html` : path;
+    if (!files[target] && !existsSync(new URL(target, root))) missing.push(`${from}: ${path}`);
+  };
+  for (const [file, html] of Object.entries(files)) {
+    if (!file.endsWith('.html')) continue;
+    for (const [, url] of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
+      if (/^(https?:|data:|#)/.test(url)) continue;
+      check(new URL(url, `file:///site/${file}`).pathname.replace('/site/', ''), file);
     }
   }
-  for (const [, url] of files['sitemap.xml'].matchAll(/<image:loc>([^<]+)</g)) references.add(url.replace(SITE_URL, ''));
-  for (const [, url] of files['index.html'].matchAll(/property="og:image" content="([^"]+)"/g)) references.add(url.replace(SITE_URL, ''));
-  references.add('assets/og-image-de.png');
-  for (const [, url] of read('css/styles.css').matchAll(/url\("\.\.\/([^"]+)"\)/g)) references.add(url);
-  for (const path of references) assert.ok(existsSync(new URL(path, root)), path);
+  for (const [, url] of Object.values(files).join('').matchAll(/(?:content="|<image:loc>|"image": ")(https:[^"<]+\.(?:png|webp))/g)) {
+    check(url.replace(SITE_URL, ''), 'meta');
+  }
+  for (const [, url] of read('css/styles.css').matchAll(/url\("\.\.\/([^"]+)"\)/g)) check(url, 'css');
+  assert.deepEqual(missing, []);
+});
+
+test('both languages offer the same pages', () => {
+  for (const { page } of languagePages) {
+    assert.deepEqual(Object.keys(de.pages[page]), Object.keys(en.pages[page]), page);
+  }
 });
 
 test('the pixel font covers all headings and buttons', () => {
   for (const dictionary of [de, en]) {
     const texts = [
-      dictionary.hero.title, dictionary.app.brand,
+      dictionary.site.name,
       ...Object.values(dictionary.categories),
-      ...Object.values(dictionary.landing.features).map((feature) => feature.title),
-      ...Object.values(dictionary.landing.faq).map((entry) => entry.q),
-      dictionary.landing.faqTitle, dictionary.landing.shotsTitle, dictionary.landing.stepsTitle,
+      ...Object.values(dictionary.pages).flatMap((page) => [
+        page.h1, page.faqTitle, page.stepsTitle ?? '', page.shotsTitle ?? '', page.toolsTitle ?? '', page.featuresTitle ?? '',
+        ...Object.values(page.faq).map((entry) => entry.q),
+        ...Object.values(page.steps ?? {}).map((step) => step.title),
+        ...Object.values(page.features ?? {}).map((feature) => feature.title),
+        ...Object.values(page.tools ?? {}).flatMap((tool) => [tool.title, tool.button]),
+      ]),
       dictionary.export.button, dictionary.serverIcon.download, dictionary.serverIcon.title,
+      dictionary.motdPage.editorTitle, dictionary.motdPage.outputTitle, dictionary.motdPage.useInEditor,
+      dictionary.copy.action, dictionary.copy.done, dictionary.colorPage.sample,
     ];
     for (const char of texts.join('')) assert.ok(char === ' ' || GLYPHS.has(char), `no glyph for "${char}"`);
   }

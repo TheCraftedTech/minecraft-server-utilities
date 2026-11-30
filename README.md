@@ -1,24 +1,33 @@
-# Minecraft server.properties Editor
+# Minecraft Server Utilities
 
-`server.properties` für Minecraft-Server (Java Edition) im Browser erstellen, importieren und bearbeiten, mit Live-Vorschau der Serverliste und eigenem Server-Icon.
+Kleine Werkzeuge für Betreiber von Minecraft-Servern (Java Edition), direkt im Browser.
 
-**Online:** <https://thecraftedtech.github.io/mc-server-editor/> · [Deutsch](https://thecraftedtech.github.io/mc-server-editor/de/)
+**Online:** <https://thecraftedtech.github.io/mc-server-editor/> · [Deutsch](https://thecraftedtech.github.io/mc-server-editor/de/) · [English](https://thecraftedtech.github.io/mc-server-editor/en/)
 
-![Vorschau des Editors](assets/og-image-de.png)
+![Minecraft Server Utilities](assets/social/home-de.png)
 
 Reines HTML, CSS und JavaScript ohne Abhängigkeiten. Dateien und Bilder verlassen den Browser nicht.
 
-## Funktionen
+## Werkzeuge
 
-- Versionsauswahl von 1.7.10 bis 26.3, angezeigt werden nur die unterstützten Felder
-- Import (Dateiauswahl oder Drag & Drop) mit automatischer Versionserkennung, oder neue Datei mit Standardwerten
-- Passende Eingabefelder mit Erklärung und Prüfung, Seitenmenü mit Fehlerzählern
-- MOTD-Editor mit Formatierungscodes und Vorschau wie in der Serverliste
-- Server-Icon: Bild zuschneiden und als `server-icon.png` (64 × 64) herunterladen
-- Oberfläche auf Deutsch und Englisch, je mit eigener Adresse (`/` und `/de/`)
-- Export als `server.properties`
+| Seite | Adresse (je unter `/de/` und `/en/`) | Zweck |
+|---|---|---|
+| Startseite | `/` | Übersicht aller Werkzeuge |
+| server.properties Editor | `server-properties-editor/` | Erstellen, importieren, bearbeiten, mit MOTD-Vorschau und Server-Icon |
+| MOTD-Generator | `motd-generator/` | MOTD gestalten und in drei Schreibweisen kopieren |
+| Server-Icon | `server-icon-maker/` | Bild zu `server-icon.png` (64 × 64) zuschneiden |
+| Farbcodes | `color-codes/` | Nachschlagen und kopieren |
 
-Unbekannte Einträge einer importierten Datei bleiben erhalten. Einträge, die die gewählte Version nicht kennt, werden aufgelistet und nur auf Wunsch exportiert. Beim Versionswechsel werden Schreibweisen umgerechnet (z. B. `gamemode=1` und `gamemode=creative`), und eine Meldung nennt neue und ausgeblendete Einstellungen.
+Die Adresse `/` leitet je nach gespeicherter Wahl oder Browsersprache auf `/de/` oder `/en/` weiter.
+
+Icon und MOTD wandern innerhalb eines Browser-Tabs zwischen den Werkzeugen mit.
+
+### Editor im Detail
+
+- Versionen von 1.7.10 bis 26.3, angezeigt werden nur die unterstützten Felder
+- Automatische Versionserkennung beim Import
+- Unbekannte Einträge bleiben erhalten. Einträge, die die gewählte Version nicht kennt, werden aufgelistet und nur auf Wunsch exportiert
+- Beim Versionswechsel werden Schreibweisen umgerechnet (z. B. `gamemode=1` und `gamemode=creative`)
 
 ## Lokal starten
 
@@ -34,66 +43,78 @@ Danach <http://localhost:8000> öffnen. Die eingebettete Visitenkarte im Footer 
 
 GitHub Pages: Quelle **Deploy from a branch**, Branch `main`, Ordner `/ (root)`. Die erzeugten Dateien sind eingecheckt, GitHub baut nichts.
 
+### Repository umbenennen
+
+1. Auf GitHub umbenennen.
+2. In `tools/site.config.mjs` `REPOSITORY_NAME` anpassen, dann `npm run build` und committen.
+3. Search Console und die `robots.txt` der Hauptseite auf die neue Adresse umstellen.
+
+GitHub Pages leitet die **alte Adresse nicht weiter**. Deshalb am besten umbenennen, bevor die Seite bekannt ist.
+
 ## Ändern und bauen
 
-`index.html`, `de/index.html`, `sitemap.xml` und `site.webmanifest` werden **erzeugt**. Nicht von Hand ändern, sondern:
+`index.html`, alles in `de/` und `en/`, `sitemap.xml` und `site.webmanifest` werden **erzeugt**. Nicht von Hand ändern, sondern:
 
 | Was ändern | Wo | Danach |
 |---|---|---|
 | Texte, Meta-Angaben, FAQ | `js/i18n/` | `npm run build` |
-| Aufbau der Seite, Adresse, Datum der Sitemap | `tools/pages.mjs` | `npm run build` |
-| Pixel-Schrift | `js/modules/motd-preview/font.js` | `python tools/build_font.py` (braucht `fonttools`, `brotli`) |
+| Aufbau der Seiten | `tools/layout.mjs`, `tools/pages.mjs` | `npm run build` |
+| Adresse, Datum der Sitemap | `tools/site.config.mjs` | `npm run build` |
+| Pixel-Schrift | `js/modules/motd/font.js` | `python tools/build_font.py` (braucht `fonttools`, `brotli`) |
 | Logo und Favicons | `js/core/pixelArt.js` | `node tools/build-icons.mjs`, dann `npm run build` |
 | Hintergrundtexturen | `tools/build-textures.mjs` | `node tools/build-textures.mjs` |
 
-Die Bilder in `assets/screenshots/` und `assets/og-image-*.png` sind Aufnahmen der App und müssen bei größeren Design-Änderungen neu erstellt werden.
+Die Bilder in `assets/screenshots/` und `assets/social/` sind Aufnahmen der App und müssen bei größeren Design-Änderungen neu erstellt werden.
 
 ```bash
 npm test
 ```
 
-Benötigt Node.js 20 oder neuer, keine Installation von Paketen. Die Tests schlagen auch an, wenn `npm run build` vergessen wurde.
+Benötigt Node.js 20 oder neuer, keine Installation von Paketen. Die Tests schlagen auch an, wenn `npm run build` vergessen wurde oder ein interner Link ins Leere führt.
 
 ## Aufbau
 
 ```
 css/styles.css
 assets/                      Schrift, Icons, Texturen, Screenshots, Vorschaubilder
+de/, en/                     erzeugte Seiten
 js/
-  main.js                    App-Rahmen: Sprache, Einbinden der Module
-  core/                      DOM-Helfer, i18n, Pixel-Art, Versionsvergleich, Download
-  i18n/                      alle Texte (landing.*.js: Startseite und Footer)
+  main.js                    Rahmen jeder Seite: Sprache, Links, Laden des Werkzeugs
+  redirect.js                Weiterleitung der Adresse /
+  core/                      Seitenplan, DOM-Helfer, i18n, Pixel-Art, Übergabe zwischen Seiten
+  i18n/                      alle Texte (site.*.js: Seiteninhalte)
   modules/
-    server-properties/
-      catalog.js             alle Properties mit Typ, Standardwert, Versionen
-      versions.js            Releases im Dropdown
-      schema.js              Auflösen je Version, Normalisieren, Prüfen
-      detect.js              Version einer importierten Datei erkennen
-      format.js              .properties lesen und schreiben
-      state.js               Bearbeitungszustand (ohne DOM)
-      ui/                    Ansichten und Eingabefelder
-    motd-preview/            Formatierungscodes, Pixelschrift, Canvas-Darstellung
-    server-icon/             Zuschnitt und Export des Server-Icons
+    server-properties/       Editor: Katalog, Versionen, Prüfung, Erkennung, Dateiformat, Oberfläche
+    motd/                    gemeinsam: Formatierungscodes, Pixelschrift, Vorschau, Eingabefeld
+    motd-generator/          Seite MOTD-Generator
+    server-icon/             Zuschnitt und Seite Server-Icon
+    color-codes/             Kopierknöpfe der Farbcode-Seite
 tools/                       Generatoren
 tests/
 ```
 
 ## Erweitern
 
-**Neue Minecraft-Version:** in `versions.js` eintragen. Ändert sich die `server.properties`, in `catalog.js` `since`, `until` oder `variants` anpassen. Neue Properties brauchen außerdem `label` und `help` in beiden Sprachdateien. Danach `npm run build` (die Seitentexte nennen die neueste Version) und `npm test`.
+**Neue Minecraft-Version:** in `versions.js` eintragen. Ändert sich die `server.properties`, in `catalog.js` `since`, `until` oder `variants` anpassen. Neue Properties brauchen außerdem `label` und `help` in beiden Sprachdateien. Danach `npm run build` und `npm test`.
 
-**Neues Modul** (z. B. Whitelist-Editor): unter `js/modules/` anlegen. Ein eigenständiger Bereich exportiert `mount(container, { i18n })` und kommt in `js/main.js` zu `MODULES`. Ein Abschnitt innerhalb des Editors wird wie `server-icon` in `ui/editorView.js` eingehängt.
+**Neues Werkzeug** (z. B. Whitelist-Editor):
+
+1. In `js/core/site.js` zu `PAGES` und `TOOLS` hinzufügen.
+2. Texte in `js/i18n/site.de.js` und `site.en.js` ergänzen (`nav`, `pages.<name>`, Karte unter `pages.home.tools`).
+3. In `tools/pages.mjs` unter `RENDERERS` eintragen.
+4. Modul unter `js/modules/` anlegen, `mount(container, { i18n, siteRoot })` exportieren und in `js/main.js` zu `TOOLS` hinzufügen.
+5. Vorschaubild `assets/social/<name>-<sprache>.png` (1200 × 630) ablegen, `npm run build`, `npm test`.
 
 ## Suchmaschinen
 
-Vorhanden: eigene Seiten je Sprache mit `hreflang`, Titel und Beschreibung, Open-Graph-Bild, strukturierte Daten (`WebApplication`, `FAQPage`), Sitemap mit Bildern, Favicons.
+Vorhanden: eigene Seite je Werkzeug und Sprache mit eigenem Titel, Beschreibung, `hreflang`, Vorschaubild und strukturierten Daten (`WebApplication`, `FAQPage`, `BreadcrumbList`), interne Verlinkung, Sitemap mit Bildern, Favicons.
 
 Einmalig von Hand zu erledigen:
 
-1. In der [Google Search Console](https://search.google.com/search-console) eine Property für `https://thecraftedtech.github.io/` (oder das Unterverzeichnis) anlegen und unter **Sitemaps** `mc-server-editor/sitemap.xml` einreichen.
+1. In der [Google Search Console](https://search.google.com/search-console) die Seite bestätigen und unter **Sitemaps** `mc-server-editor/sitemap.xml` einreichen.
 2. `robots.txt` gilt nur im Stammverzeichnis einer Domain. Deshalb liegt hier keine. Im Repository der Hauptseite diese Zeile ergänzen:
    `Sitemap: https://thecraftedtech.github.io/mc-server-editor/sitemap.xml`
-3. Von der Hauptseite (z. B. der Projektübersicht) auf den Editor verlinken.
+3. Von der Hauptseite (z. B. der Projektübersicht) auf die Werkzeuge verlinken.
 
 ## Datengrundlage und Grenzen
 
